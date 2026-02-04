@@ -1,0 +1,5 @@
+al C:1000 .start
+al C:1027 .fail
+al C:102D .result
+al C:102E .success_flag
+al C:102F .data

@@ -1,0 +1,20 @@
+# Build output
+build/
+*.o
+*.a
+
+# Editor/IDE
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Temporary files
+*.tmp
+/tmp/
+/references/
+/PR/

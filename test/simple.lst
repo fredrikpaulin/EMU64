@@ -1,0 +1,52 @@
+; ASM64 Listing File
+; Generated from assembled source
+;
+; Address  Bytes         Source
+; -------  ----------    ------
+
+                    ; Simple test program for EMU64
+                    ; Tests basic load/store and arithmetic
+                    * = $1000
+1000                start
+1000  A9 42         lda #$42        ; Load 0x42 into A
+1002  8D 2D 10      sta result      ; Store to memory
+1005  A2 10         ldx #$10        ; Load 0x10 into X
+1007  A0 20         ldy #$20        ; Load 0x20 into Y
+                    ; Test arithmetic
+1009  18            clc
+100A  69 08         adc #$08        ; A = 0x42 + 0x08 = 0x4A
+                    ; Test compare
+100C  C9 4A         cmp #$4A        ; Should set Z flag
+100E  D0 17         bne fail
+                    ; Test indexed addressing
+1010  A2 00         ldx #$00
+1012  BD 2F 10      lda data,x      ; Should load $AA
+1015  C9 AA         cmp #$AA
+1017  D0 0E         bne fail
+1019  E8            inx
+101A  BD 2F 10      lda data,x      ; Should load $BB
+101D  C9 BB         cmp #$BB
+101F  D0 06         bne fail
+                    ; Success - store marker
+1021  A9 FF         lda #$FF
+1023  8D 2E 10      sta success_flag
+1026  00            brk             ; Stop execution
+1027                fail
+1027  A9 00         lda #$00
+1029  8D 2E 10      sta success_flag
+102C  00            brk
+                    ; Data
+102D                result
+102D  00            !byte $00
+102E                success_flag
+102E  00            !byte $00
+102F                data
+102F  AA BB CC      !byte $AA, $BB, $CC
+
+; Symbol Table
+; ------------
+al C:1000 .start
+al C:1027 .fail
+al C:102D .result
+al C:102E .success_flag
+al C:102F .data
