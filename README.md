@@ -37,7 +37,7 @@ make
 ### Building from Source
 
 ```bash
-git clone https://github.com/yourusername/EMU64.git
+git clone https://github.com/fredrikpaulin/EMU64.git
 cd EMU64
 make
 ```
@@ -61,17 +61,17 @@ make clean    # Remove build artifacts
 emu64 [options] [file.prg]
 ```
 
-| Option | Description |
-|--------|-------------|
-| `-e <cmd>` | Execute command and exit |
-| `-b <file>` | Execute batch file |
-| `-s <file>` | Load symbol file |
-| `-j, --json` | JSON output mode |
-| `--basic <file>` | Load BASIC ROM (8KB) |
-| `--kernal <file>` | Load KERNAL ROM (8KB) |
+| Option             | Description              |
+| ------------------ | ------------------------ |
+| `-e <cmd>`         | Execute command and exit |
+| `-b <file>`        | Execute batch file       |
+| `-s <file>`        | Load symbol file         |
+| `-j, --json`       | JSON output mode         |
+| `--basic <file>`   | Load BASIC ROM (8KB)     |
+| `--kernal <file>`  | Load KERNAL ROM (8KB)    |
 | `--chargen <file>` | Load Character ROM (4KB) |
-| `-h, --help` | Show help |
-| `-v, --version` | Show version |
+| `-h, --help`       | Show help                |
+| `-v, --version`    | Show version             |
 
 ### Examples
 
@@ -91,25 +91,25 @@ emu64 program.prg --kernal kernal.rom --basic basic.rom
 
 ## Debugger Commands
 
-| Command | Description |
-|---------|-------------|
-| `run [addr]` | Run from address (default: current PC) |
-| `step [n]` | Single step n instructions |
-| `next` | Step over JSR |
-| `finish` | Run until RTS |
-| `regs` | Show CPU registers |
-| `disasm [addr] [n]` | Disassemble n instructions |
-| `mem <addr> [n]` | Memory dump |
-| `break <addr>` | Set breakpoint |
-| `break clear` | Clear all breakpoints |
-| `watch <addr> [r\|w]` | Set watchpoint |
-| `sym [file]` | Load/show symbols |
-| `set <var> <val>` | Set script variable |
-| `assert <expr>` | Assert condition |
-| `output` | Show KERNAL output |
-| `input <text>` | Inject keyboard input |
-| `reset` | Reset CPU |
-| `quit` | Exit |
+| Command               | Description                            |
+| --------------------- | -------------------------------------- |
+| `run [addr]`          | Run from address (default: current PC) |
+| `step [n]`            | Single step n instructions             |
+| `next`                | Step over JSR                          |
+| `finish`              | Run until RTS                          |
+| `regs`                | Show CPU registers                     |
+| `disasm [addr] [n]`   | Disassemble n instructions             |
+| `mem <addr> [n]`      | Memory dump                            |
+| `break <addr>`        | Set breakpoint                         |
+| `break clear`         | Clear all breakpoints                  |
+| `watch <addr> [r\|w]` | Set watchpoint                         |
+| `sym [file]`          | Load/show symbols                      |
+| `set <var> <val>`     | Set script variable                    |
+| `assert <expr>`       | Assert condition                       |
+| `output`              | Show KERNAL output                     |
+| `input <text>`        | Inject keyboard input                  |
+| `reset`               | Reset CPU                              |
+| `quit`                | Exit                                   |
 
 ## Assertions
 
@@ -137,14 +137,14 @@ Symbols can be used in place of addresses in debugger commands.
 
 EMU64 provides stub implementations for common KERNAL calls:
 
-| Address | Name | Description |
-|---------|------|-------------|
+| Address | Name   | Description                           |
+| ------- | ------ | ------------------------------------- |
 | `$FFD2` | CHROUT | Output character (captured to buffer) |
-| `$FFE4` | GETIN | Get character from keyboard buffer |
-| `$FFBD` | SETNAM | Set filename for I/O |
-| `$FFBA` | SETLFS | Set file parameters |
-| `$FFD5` | LOAD | Load file from host filesystem |
-| `$FFD8` | SAVE | Save memory to host filesystem |
+| `$FFE4` | GETIN  | Get character from keyboard buffer    |
+| `$FFBD` | SETNAM | Set filename for I/O                  |
+| `$FFBA` | SETLFS | Set file parameters                   |
+| `$FFD5` | LOAD   | Load file from host filesystem        |
+| `$FFD8` | SAVE   | Save memory to host filesystem        |
 
 ## Project Structure
 
